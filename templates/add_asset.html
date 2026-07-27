@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block heading %}Add Asset{% endblock %}
+
+{% block content %}
+
+    <div class="form-container">
+        <div class="form-header">
+            <i class="bi bi-plus-circle-fill"></i>
+            <div>
+                <h3>New Asset Details</h3>
+                <p>Fields marked with * are required.</p>
+            </div>
+        </div>
+        <form method="POST" action="{{ url_for('add_asset') }}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="line">Line *</label>
+                    <input type="text" id="line" name="line" value="{{ form_data.get('LINE', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="station">Station *</label>
+                    <input type="text" id="station" name="station" value="{{ form_data.get('STATION', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="model">Model *</label>
+                    <input type="text" id="model" name="model" value="{{ form_data.get('MODEL', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="s_no">S/No *</label>
+                    <input type="text" id="s_no" name="s_no" value="{{ form_data.get('S/NO', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="doe">Date of Expiry (DOE)</label>
+                    <input type="date" id="doe" name="doe" value="{{ form_data.get('DOE', '') }}">
+                </div>
+                <div class="form-group">
+                    <label for="hostname">Host Name</label>
+                    <input type="text" id="hostname" name="hostname" value="{{ form_data.get('HOSTNAME', '') }}">
+                </div>
+                <div class="form-group">
+                    <label for="ip_address">IP Address</label>
+                    <input type="text" id="ip_address" name="ip_address" value="{{ form_data.get('I.P ADDRESS', '') }}">
+                </div>
+                <div class="form-group">
+                    <label for="mac_address">MAC Address</label>
+                    <input type="text" id="mac_address" name="mac_address" value="{{ form_data.get('MAC ADDRESS', '') }}">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn-secondary" href="{{ url_for('dashboard') }}"><i class="bi bi-x-lg"></i> Cancel</a>
+                <button type="submit" class="btn-primary"><i class="bi bi-arrow-right-circle"></i> Review Asset</button>
+            </div>
+
+        </form>
+    </div>
+
+{% endblock %}

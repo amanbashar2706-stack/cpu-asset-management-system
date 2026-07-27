@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block heading %}Asset History{% endblock %}
+
+{% block content %}
+
+    <div class="table-container">
+        <div class="asset-summary">
+            <div><strong>ID:</strong> {{ asset["ID"] }}</div>
+            <div><strong>Line:</strong> {{ asset["LINE"] }}</div>
+            <div><strong>Station:</strong> {{ asset["STATION"] }}</div>
+            <div><strong>Model:</strong> {{ asset["MODEL"] }}</div>
+            <div><strong>S/No:</strong> {{ asset["S/NO"] }}</div>
+            <div><strong>DOE:</strong> {{ asset["DOE_display"] }}</div>
+        </div>
+
+        <div class="table-actions">
+            <a class="btn-secondary" href="{{ url_for('dashboard') }}"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+            <a class="row-btn edit-btn" href="{{ url_for('edit_asset', asset_id=asset['ID']) }}"><i class="bi bi-pencil-fill"></i> Edit This Asset</a>
+        </div>
+
+        {% if history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>Field</th>
+                    <th>Old Value</th>
+                    <th>New Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in history %}
+                <tr>
+                    <td>{{ entry["Timestamp"] }}</td>
+                    <td>
+                        {% if entry["Action"] == "Added" %}
+                            <span class="action-added">Added</span>
+                        {% elif entry["Action"] == "Edited" %}
+                            <span class="action-edited">Edited</span>
+                        {% elif entry["Action"] == "Imported" %}
+                            <span class="action-imported">Imported</span>
+                        {% else %}
+                            {{ entry["Action"] }}
+                        {% endif %}
+                    </td>
+                    <td>{{ entry["Field"] or "-" }}</td>
+                    <td>{{ entry["Old Value"] or "-" }}</td>
+                    <td>{{ entry["New Value"] or "-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state"><i class="bi bi-inbox"></i> No history recorded for this asset yet.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

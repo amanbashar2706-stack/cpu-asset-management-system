@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block heading %}Audit Log{% endblock %}
+
+{% block content %}
+
+    <div class="table-container">
+        <div class="table-header">
+            <h3><i class="bi bi-clock-history"></i> Full Activity Log</h3>
+        </div>
+        {% if history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Asset ID</th>
+                    <th>S/No</th>
+                    <th>Action</th>
+                    <th>Field</th>
+                    <th>Old Value</th>
+                    <th>New Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in history %}
+                <tr>
+                    <td>{{ entry["Timestamp"] }}</td>
+                    <td><a href="{{ url_for('asset_history', asset_id=entry['Asset ID']) }}">#{{ entry["Asset ID"] }}</a></td>
+                    <td>{{ entry["S/NO"] }}</td>
+                    <td>
+                        {% if entry["Action"] == "Added" %}
+                            <span class="action-added">Added</span>
+                        {% elif entry["Action"] == "Edited" %}
+                            <span class="action-edited">Edited</span>
+                        {% elif entry["Action"] == "Imported" %}
+                            <span class="action-imported">Imported</span>
+                        {% else %}
+                            {{ entry["Action"] }}
+                        {% endif %}
+                    </td>
+                    <td>{{ entry["Field"] or "-" }}</td>
+                    <td>{{ entry["Old Value"] or "-" }}</td>
+                    <td>{{ entry["New Value"] or "-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state"><i class="bi bi-inbox"></i> No activity recorded yet.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

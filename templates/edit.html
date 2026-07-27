@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block heading %}Edit Asset #{{ asset["ID"] }}{% endblock %}
+
+{% block content %}
+
+    <div class="form-container">
+        <div class="form-header">
+            <i class="bi bi-pencil-fill"></i>
+            <div>
+                <h3>Editing Asset #{{ asset["ID"] }}</h3>
+                <p>Fields marked with * are required. Changes are recorded in the audit log.</p>
+            </div>
+        </div>
+        <form method="POST" action="{{ url_for('edit_asset', asset_id=asset['ID']) }}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="line">Line *</label>
+                    <input type="text" id="line" name="line" value="{{ asset['LINE'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="station">Station *</label>
+                    <input type="text" id="station" name="station" value="{{ asset['STATION'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="model">Model *</label>
+                    <input type="text" id="model" name="model" value="{{ asset['MODEL'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="s_no">S/No *</label>
+                    <input type="text" id="s_no" name="s_no" value="{{ asset['S/NO'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="doe">Date of Expiry (DOE)</label>
+                    <input type="date" id="doe" name="doe" value="{{ asset['DOE_input'] }}">
+                </div>
+                <div class="form-group">
+                    <label for="hostname">Host Name</label>
+                    <input type="text" id="hostname" name="hostname" value="{{ asset['HOSTNAME'] }}">
+                </div>
+                <div class="form-group">
+                    <label for="ip_address">IP Address</label>
+                    <input type="text" id="ip_address" name="ip_address" value="{{ asset['I.P ADDRESS'] }}">
+                </div>
+                <div class="form-group">
+                    <label for="mac_address">MAC Address</label>
+                    <input type="text" id="mac_address" name="mac_address" value="{{ asset['MAC ADDRESS'] }}">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn-secondary" href="{{ url_for('dashboard') }}"><i class="bi bi-x-lg"></i> Cancel</a>
+                <a class="btn-secondary" href="{{ url_for('asset_history', asset_id=asset['ID']) }}"><i class="bi bi-clock-history"></i> View History</a>
+                <button type="submit" class="btn-primary"><i class="bi bi-check-circle"></i> Save Changes</button>
+            </div>
+
+        </form>
+    </div>
+
+{% endblock %}

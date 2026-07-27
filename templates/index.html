@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <!-- KPI Cards -->
+    <div class="cards">
+        <div class="card-box card-total">
+            <div class="card-top">
+                <div class="card-icon"><i class="bi bi-hdd-stack-fill"></i></div>
+                <a class="card-download" href="{{ url_for('download_report', report='total') }}" title="Download Total Assets (CSV)">
+                    <i class="bi bi-download"></i>
+                </a>
+            </div>
+            <h3>Total Assets</h3>
+            <h1>{{ total_assets }}</h1>
+            <span class="card-foot">across {{ total_lines }} line{{ 's' if total_lines != 1 else '' }}</span>
+        </div>
+
+        <div class="card-box card-active">
+            <div class="card-top">
+                <div class="card-icon"><i class="bi bi-shield-check"></i></div>
+                <a class="card-download" href="{{ url_for('download_report', report='active') }}" title="Download Active Warranty (CSV)">
+                    <i class="bi bi-download"></i>
+                </a>
+            </div>
+            <h3>Active Warranty</h3>
+            <h1>{{ active }}</h1>
+            <span class="card-foot">covered assets</span>
+        </div>
+
+        <div class="card-box card-soon">
+            <div class="card-top">
+                <div class="card-icon"><i class="bi bi-shield-exclamation"></i></div>
+            </div>
+            <h3>Expiring Soon</h3>
+            <h1>{{ expiring }}</h1>
+            <span class="card-foot">due within 30 days</span>
+        </div>
+
+        <div class="card-box card-expired">
+            <div class="card-top">
+                <div class="card-icon"><i class="bi bi-shield-x"></i></div>
+                <a class="card-download" href="{{ url_for('download_report', report='expired') }}" title="Download Expired Warranty (CSV)">
+                    <i class="bi bi-download"></i>
+                </a>
+            </div>
+            <h3>Expired</h3>
+            <h1>{{ expired }}</h1>
+            <span class="card-foot">needs attention</span>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+        <div class="chart-box">
+            <h3>Warranty Status (%)</h3>
+            {{ pie_chart|safe }}
+        </div>
+        <div class="chart-box">
+            <h3>Warranty Status Count</h3>
+            {{ bar_chart|safe }}
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-header">
+            <h3><i class="bi bi-table"></i> Asset Inventory</h3>
+            <div class="export-group">
+                <span class="export-label">Export:</span>
+                <a class="export-btn" href="{{ url_for('download_report', report='total') }}">
+                    <i class="bi bi-download"></i> Total
+                </a>
+                <a class="export-btn export-btn--active" href="{{ url_for('download_report', report='active') }}">
+                    <i class="bi bi-download"></i> Active
+                </a>
+                <a class="export-btn export-btn--expired" href="{{ url_for('download_report', report='expired') }}">
+                    <i class="bi bi-download"></i> Expired
+                </a>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Line</th>
+                    <th>Station</th>
+                    <th>Model</th>
+                    <th>S/No</th>
+                    <th>DOE</th>
+                    <th>Status</th>
+                    <th>Host Name</th>
+                    <th>IP Address</th>
+                    <th>MAC Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row["LINE"] }}</td>
+                    <td>{{ row["STATION"] }}</td>
+                    <td>{{ row["MODEL"] }}</td>
+                    <td>{{ row["S/NO"] }}</td>
+                    <td>{{ row["DOE_display"] }}</td>
+                    <td>
+                        {% if row["Warranty Status"] == "Active" %}
+                            <span class="active-badge"><i class="bi bi-check-circle-fill"></i> Active</span>
+                        {% elif row["Warranty Status"] == "Expiring Soon" %}
+                            <span class="soon-badge"><i class="bi bi-exclamation-circle-fill"></i> Expiring Soon</span>
+                        {% elif row["Warranty Status"] == "Expired" %}
+                            <span class="expired-badge"><i class="bi bi-x-circle-fill"></i> Expired</span>
+                        {% else %}
+                            <span class="unknown-badge"><i class="bi bi-question-circle-fill"></i> Unknown</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ row["HOSTNAME"] }}</td>
+                    <td>{{ row["I.P ADDRESS"] }}</td>
+                    <td>{{ row["MAC ADDRESS"] }}</td>
+                    <td class="actions-cell">
+                        <a class="row-btn edit-btn" href="{{ url_for('edit_asset', asset_id=row['ID']) }}"><i class="bi bi-pencil-fill"></i> Edit</a>
+                        <a class="row-btn history-btn" href="{{ url_for('asset_history', asset_id=row['ID']) }}"><i class="bi bi-clock-history"></i> History</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not data %}
+                <tr>
+                    <td colspan="10" class="empty-state">No assets recorded yet.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

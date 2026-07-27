@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block heading %}Edit Access{% endblock %}
+
+{% block content %}
+
+    <div class="password-page">
+        <div class="password-box">
+            <div class="password-icon"><i class="bi bi-shield-lock-fill"></i></div>
+            <h3>Password Required</h3>
+            <p>Editing asset details is password protected. Enter the password to continue.</p>
+            <form method="POST" action="{{ url_for('login') }}">
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autofocus required>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-secondary" href="{{ url_for('dashboard') }}"><i class="bi bi-x-lg"></i> Cancel</a>
+                    <button type="submit" class="btn-primary"><i class="bi bi-unlock-fill"></i> Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

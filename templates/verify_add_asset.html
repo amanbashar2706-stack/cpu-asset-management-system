@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block heading %}Confirm New Asset{% endblock %}
+
+{% block content %}
+
+    <div class="form-container">
+        <div class="form-header">
+            <i class="bi bi-check2-square"></i>
+            <div>
+                <h3>Confirm Before Saving</h3>
+                <p class="verify-intro">Please double-check the details below before saving this asset.</p>
+            </div>
+        </div>
+
+        <table class="verify-table">
+            <tr><th>Line</th><td>{{ asset["LINE"] }}</td></tr>
+            <tr><th>Station</th><td>{{ asset["STATION"] }}</td></tr>
+            <tr><th>Model</th><td>{{ asset["MODEL"] }}</td></tr>
+            <tr><th>S/No</th><td>{{ asset["S/NO"] }}</td></tr>
+            <tr><th>DOE</th><td>{{ asset["DOE"] }}</td></tr>
+            <tr><th>Host Name</th><td>{{ asset["HOSTNAME"] }}</td></tr>
+            <tr><th>IP Address</th><td>{{ asset["I.P ADDRESS"] }}</td></tr>
+            <tr><th>MAC Address</th><td>{{ asset["MAC ADDRESS"] }}</td></tr>
+        </table>
+
+        <form method="POST" action="{{ url_for('verify_add_asset') }}">
+            <div class="form-actions">
+                <button type="submit" name="action" value="cancel" class="btn-secondary"><i class="bi bi-arrow-left"></i> Go Back &amp; Edit</button>
+                <button type="submit" name="action" value="confirm" class="btn-primary"><i class="bi bi-check-circle"></i> Confirm &amp; Save</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

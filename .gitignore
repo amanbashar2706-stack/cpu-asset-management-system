@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+
+# Python Cache
+.pytest_cache/
+
+# SQLite
+*.db
+*.sqlite3
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store

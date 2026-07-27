@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Snyder CPU Asset Management{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">
+            <div class="brand-mark"><i class="bi bi-cpu"></i></div>
+            <div class="brand-text">
+                <span class="brand-title">Snyder</span>
+                <span class="brand-subtitle">Asset Management</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <span class="nav-section-label">Menu</span>
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.path == url_for('dashboard') }}">
+                <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('add_asset') }}" class="{{ 'active' if request.path == url_for('add_asset') }}">
+                <i class="bi bi-plus-circle-fill"></i><span>Add Asset</span>
+            </a>
+            <a href="{{ url_for('audit') }}" class="{{ 'active' if request.path == url_for('audit') }}">
+                <i class="bi bi-clock-history"></i><span>Audit Log</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            {% if edit_auth %}
+            <div class="edit-status edit-status--unlocked">
+                <i class="bi bi-unlock-fill"></i><span>Edit Mode Unlocked</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="nav-lock-link">
+                <i class="bi bi-lock-fill"></i><span>Lock Edit Mode</span>
+            </a>
+            {% else %}
+            <div class="edit-status">
+                <i class="bi bi-lock-fill"></i><span>View-Only Mode</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <div class="topbar-heading">
+                <h1>{% block heading %}Dashboard Overview{% endblock %}</h1>
+                <p class="topbar-subtitle">Real-time visibility into fleet inventory &amp; warranty coverage</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="badge-admin {{ 'is-unlocked' if edit_auth }}">
+                    <i class="bi {{ 'bi-shield-fill-check' if edit_auth else 'bi-person-circle' }}"></i>
+                    {% if edit_auth %}Edit Mode: Unlocked{% else %}Welcome, Admin{% endif %}
+                </span>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">
+                    <i class="bi {{ 'bi-check-circle-fill' if category == 'success' else 'bi-x-circle-fill' if category == 'error' else 'bi-info-circle-fill' }}"></i>
+                    <span>{{ message }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+</body>
+</html>
